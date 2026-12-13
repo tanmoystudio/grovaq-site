@@ -2,7 +2,7 @@
 
 Code for [grovaq.com](https://grovaq.com/): the Home, About, Services and Contact pages built in Elementor, plus their styles, animations, header, footer, contact form, favicon and scroll-to-top button.
 
-The live site runs on WordPress at Hostinger. This repository is a backup and change history of its code; GitHub does not host or serve the site.
+The main site runs on WordPress at Hostinger. This repository keeps a backup and change history of its code, and a static copy of the four pages in `static/` that Vercel serves at grovaq-site.vercel.app.
 
 ## What's here
 
@@ -11,8 +11,18 @@ The live site runs on WordPress at Hostinger. This repository is a backup and ch
 | `grovaq-site/` | The **GROVAQ Site** WordPress plugin | `wp-content/plugins/grovaq-site/` |
 | `grovaq-site/assets/` | Stylesheet, scripts, project screenshots and tool icons | same plugin folder |
 | `grovaq-site/data/` | Starting content of the four pages and the footer (Elementor format), plus page titles and descriptions | same plugin folder |
-| `sandbox/` | Two small add-ons: cache-busting for the stylesheet plus the Growth snapshot script, and the scroll-to-top button | `wp-content/novamira-sandbox/` |
+| `sandbox/` | Small add-ons: cache-busting plus the Growth snapshot script, the scroll-to-top button, and permission for the Vercel copy's contact form | `wp-content/novamira-sandbox/` |
 | `brand/` | Logo and favicon files | not uploaded; for your own use |
+| `static/` | The static copy served by Vercel (generated; don't edit by hand) | Vercel |
+| `tools/build_static.py` | Rebuilds `static/` from the plugin | |
+| `vercel.json` | Vercel settings: serve `static/` with no build step | Vercel |
+
+## The Vercel copy
+
+- Every push to `main` redeploys it automatically once the repo is connected in Vercel.
+- Each page has a canonical link to its grovaq.com address, so search engines treat grovaq.com as the main site.
+- Its contact form posts to grovaq.com, so briefs still go to hello@grovaq.com and **Project briefs**. grovaq.com only accepts briefs from `https://grovaq-site.vercel.app`; if Vercel gives the project a different address, add it to the list in `sandbox/grovaq-vercel-form.php` and update the file on the server.
+- After changing anything in `grovaq-site/`, run `python3 tools/build_static.py`, then commit and push.
 
 ## Restoring the site from this repo
 
